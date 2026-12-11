@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #F5F2EB;
+  color: #2C2A27;
+}
+
+/* --- PAINT ANIMATION --- */
+@keyframes paint-draw {
+  0% {
+    clip-path: inset(0 100% 0 0); /* Starts hidden from the right */
+  }
+  100% {
+    clip-path: inset(0 0 0 0);    /* Reveals fully to the left */
+  }
+}
+
+.animate-paint-draw {
+  animation: paint-draw 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* --- SCROLL REVEAL ANIMATION --- */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
